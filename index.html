@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Controls -->
+        <div class="top-controls">
+            <button id="degRadToggle" class="control-btn toggle-active" title="Toggle Degrees/Radians">DEG</button>
+            <button id="sciToggle" class="control-btn" title="Scientific Mode"><i class="fa-solid fa-flask"></i></button>
+            <button id="historyToggle" class="control-btn" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+        </div>
+
+        <div class="calculator-wrapper">
+            <div class="calculator glass-panel" id="calculator">
+                <div class="display">
+                    <div class="display-header">
+                        <span id="angleModeIndicator">DEG</span>
+                        <button id="copyBtn" class="copy-btn" title="Copy Result"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <div class="expression" id="expression"></div>
+                    <div class="result" id="result">0</div>
+                </div>
+                
+                <div class="keypad-container" id="keypadContainer">
+                    <!-- Scientific Keys (Hidden by Default) -->
+                    <div class="sci-keys" id="sciKeys">
+                        <button class="btn btn-sci" data-action="sci" data-value="sin(">sin</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="cos(">cos</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="tan(">tan</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="cot(">cot</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="sec(">sec</button>
+                        
+                        <button class="btn btn-sci" data-action="sci" data-value="asin(">asin</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="acos(">acos</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="atan(">atan</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="cosec(">csc</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="cbrt(">∛</button>
+                        
+                        <button class="btn btn-sci" data-action="sci" data-value="log(">log</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="ln(">ln</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="sqrt(">√</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="abs(">|x|</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="inv">1/x</button>
+                        
+                        <button class="btn btn-sci" data-action="sci" data-value="^">xʸ</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="!">x!</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="π">π</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="e">e</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="(">(</button>
+                        
+                        <button class="btn btn-memory" data-action="memory" data-value="MC">MC</button>
+                        <button class="btn btn-memory" data-action="memory" data-value="MR">MR</button>
+                        <button class="btn btn-memory" data-action="memory" data-value="M+">M+</button>
+                        <button class="btn btn-memory" data-action="memory" data-value="M-">M-</button>
+                        <button class="btn btn-sci" data-action="sci" data-value=")">)</button>
+                    </div>
+
+                    <!-- Standard Keys -->
+                    <div class="std-keys">
+                        <button class="btn btn-action" data-action="clear">C</button>
+                        <button class="btn btn-action" data-action="delete"><i class="fa-solid fa-delete-left"></i></button>
+                    <button class="btn btn-operator" data-action="operator" data-value="%">%</button>
+                    <button class="btn btn-operator" data-action="operator" data-value="÷">÷</button>
+                    
+                    <button class="btn btn-number" data-value="7">7</button>
+                    <button class="btn btn-number" data-value="8">8</button>
+                    <button class="btn btn-number" data-value="9">9</button>
+                    <button class="btn btn-operator" data-action="operator" data-value="×">×</button>
+                    
+                    <button class="btn btn-number" data-value="4">4</button>
+                    <button class="btn btn-number" data-value="5">5</button>
+                    <button class="btn btn-number" data-value="6">6</button>
+                    <button class="btn btn-operator" data-action="operator" data-value="-">-</button>
+                    
+                    <button class="btn btn-number" data-value="1">1</button>
+                    <button class="btn btn-number" data-value="2">2</button>
+                    <button class="btn btn-number" data-value="3">3</button>
+                    <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+                    
+                        <button class="btn btn-number zero" data-value="0">0</button>
+                        <button class="btn btn-number" data-value=".">.</button>
+                        <button class="btn btn-equals" data-action="calculate">=</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Panel -->
+            <div class="history-panel glass-panel hidden" id="historyPanel">
+                <div class="history-header">
+                    <h3>History & Memory</h3>
+                    <button id="clearHistory" class="control-btn" title="Clear History"><i class="fa-solid fa-trash"></i></button>
+                </div>
+                <!-- Memory Indicator -->
+                <div class="memory-display hidden" id="memoryDisplayContainer">
+                    <span>Memory: </span>
+                    <span id="memoryValueDisplay" style="font-weight: 600; color: var(--memory-color)">0</span>
+                </div>
+                <div class="history-list" id="historyList">
+                    <!-- History items will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
